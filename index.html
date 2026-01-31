@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Sense</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <span class="badge">IoT Project</span>
+            <h1>Smart Home Sense</h1>
+            <p class="tagline">IoT-Based Smart Home Automation System</p>
+            <div class="header-links">
+                <a href="#gallery"  class="btn">View Demo</a>
+                <a href="#live-demo"  class="btn btn-outline">Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="overview" class="card">
+            <h2>Project Overview</h2>
+            <p>Smart Home Sense is an automated system designed to provide remote control and real-time monitoring of home appliances. By integrating <strong>NodeMCU</strong> with various sensors, the project eliminates manual overhead and allows users to manage their home environment through a responsive web dashboard.</p>
+        </section>
+
+        <section id="features">
+            <h2>Core Features</h2>
+            <div class="grid">
+                <div class="feature-card">
+                    <div class="icon">📱</div>
+                    <h3>Remote Control</h3>
+                    <p>Toggle appliances globally via a secure web interface.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🌡️</div>
+                    <h3>Live Monitoring</h3>
+                    <p>Real-time data streaming for Temperature and Humidity via DHT11.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⚙️</div>
+                    <h3>Smart Logic</h3>
+                    <p>Auto-mode triggers fans/coolers based on temperature thresholds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🌐</div>
+                    <h3>Cloud Sync</h3>
+                    <p>Instant state updates across all connected devices.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech" class="grid">
+            <div class="card">
+                <h3>Hardware Used</h3>
+                <ul class="tech-list">
+                    <li>NodeMCU (ESP8266)</li>
+                    <li>4-Channel Relay Module</li>
+                    <li>DHT11 Sensor</li>
+                    <li>Jumper Wires & Power Supply</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Software & Tools</h3>
+                <ul class="tech-list">
+                    <li>Arduino IDE (C++)</li>
+                    <li>HTML5, CSS3, JavaScript</li>
+                    <li>GitHub Pages (Deployment)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Project Gallery & Demos</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item video-box">
+                    <video controls poster="images/thumb-1.png">
+                        <source src="images/video-1.mp4" type="video/mp4">
+                    </video>
+                    <span class="media-tag">Walkthrough</span>
+                </div>
+                <div class="gallery-item video-box">
+                    <video controls poster="images/thumb-2.png">
+                        <source src="images/video-2.mp4" type="video/mp4">
+                    </video>
+                    <span class="media-tag">Software Demo</span>
+                </div>
+
+                <div class="gallery-item"><img src="images/pic-1.jpg" alt="Project 1" onclick="openLightbox(this.src)"></div>
+                <div class="gallery-item"><img src="images/pic-2.jpg" alt="Project 2" onclick="openLightbox(this.src)"></div>
+                <div class="gallery-item"><img src="images/pic-3.jpg" alt="Project 3" onclick="openLightbox(this.src)"></div>
+                <div class="gallery-item"><img src="images/pic-4.jpg" alt="Project 4" onclick="openLightbox(this.src)"></div>
+                <div class="gallery-item"><img src="images/pic-5.jpg" alt="Project 5" onclick="openLightbox(this.src)"></div>
+                <div class="gallery-item"><img src="images/pic-6.jpg" alt="Project 6" onclick="openLightbox(this.src)"></div>
+                <div class="gallery-item"><img src="images/pic-7.jpg" alt="Project 7" onclick="openLightbox(this.src)"></div>
+                <div class="gallery-item"><img src="images/pic-8.jpg" alt="Project 8" onclick="openLightbox(this.src)"></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Future Roadmap</h2>
+            <ul class="roadmap">
+                <li>Integration with Google Assistant/Alexa.</li>
+                <li>Data logging and graphical analysis of temperature trends.</li>
+                <li>PIR sensor integration for automated lighting.</li>
+            </ul>
+        </section>
+
+        <section id="live-demo">
+    <div class="card dashboard-card">
+        <div class="card-content">
+            <div class="status-wrapper">
+                <span class="pulse-icon"></span>
+                <span class="status-text">System Live</span>
+            </div>
+            <h2>Interactive Web Dashboard</h2>
+            <p>Access the control interface used to manage the NodeMCU in real-time. You can toggle switches and view the live sensor stream via this link.</p>
+            <a href="mainboard.html" target="_blank" class="btn btn-primary dash-btn">
+                Open Live Dashboard <span>↗</span>
+            </a>
+        </div>
+    </div>
+</section>
+<section id="source-code">
+    <div class="card">
+        <div class="code-header">
+            <h2>Arduino Source Code</h2>
+            <button class="btn btn-outline btn-sm" onclick="copyCode()">Copy Code</button>
+        </div>
+        <p>This firmware manages the <strong>ESP8266</strong> web server, handles <strong>DHT11</strong> sensor readings, and controls the <strong>4-Channel Relay</strong> module.</p>
+        <div class="code-container">
+            <pre><code id="arduino-code">
+// Smart Home Sense - NodeMCU Firmware
+#include &lt;ESP8266WiFi.h&gt;
+#include &lt;ESP8266WebServer.h&gt;
+#include "DHT.h"
+
+#define DHTPIN D2
+#define DHTTYPE DHT11
+#define RELAY_LED D5
+#define RELAY_TV  D6
+
+DHT dht(DHTPIN, DHTTYPE);
+ESP8266WebServer server(80);
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+  pinMode(RELAY_LED, OUTPUT);
+  pinMode(RELAY_TV, OUTPUT);
+  // WiFi Connection logic...
+}
+
+void loop() {
+  server.handleClient();
+  float h = dht.readHumidity();
+  float t = dht.readTemperature();
+  // Live monitoring logic
+}
+            </code></pre>
+        </div>
+    </div>
+</section>
+    </main>
+
+    <div id="lightbox" class="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="">
+    </div>
+
+    <footer>
+        <p>© 2026 Yogesh Kumar | Smart Home Sense</p>
+        <p>An IoT-Based Smart Home Automation System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
